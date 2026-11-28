@@ -3,15 +3,15 @@
 <p align="center">Studio con flashcard, quiz, esercizi ed esami simulati. Per Windows, Linux e browser.</p>
 <p align="center"><a href="https://officialmatteopiras.github.io/Mnemo/"><b>Sito e download</b></a> · <a href="https://officialmatteopiras.github.io/Mnemo/app/">Versione web</a> · <a href="https://github.com/OfficialMatteoPiras/Mnemo/releases/latest">Ultima release</a></p>
 
-![Mnemo](site/img/home-light.webp)
+![Mnemo](img/home-light.webp)
 
 ## Cosa c'è in questa repo
 | Cartella | Contenuto |
 |---|---|
 | `app/index.html` | Mnemo, tutto in un file (la stessa app del browser) |
 | `main.js`, `package.json`, `build/` | App desktop Electron per Windows e Linux |
-| `site/` | Pagina web pubblicata su GitHub Pages |
-| `.github/workflows/` | `build.yml` costruisce le release, `pages.yml` pubblica il sito |
+| `index.html`, `img/`, `fonts/` | Pagina web pubblicata su GitHub Pages (dal branch `main`, cartella principale) |
+| `.github/workflows/build.yml` | Costruisce e pubblica le release |
 
 ## Pubblicare una nuova versione
 1. Sostituisci `app/index.html` con la nuova versione di Mnemo.
@@ -20,7 +20,7 @@
    ```
    git commit -am "Mnemo 1.0.1" && git push
    ```
-GitHub Actions costruisce installer Windows, portable, AppImage e .deb e li allega alla release. Il sito si aggiorna da solo e i pulsanti di download puntano sempre all'ultima release.
+GitHub Actions costruisce installer Windows, portable, AppImage e .deb e li allega alla release. Il sito (e la versione web su `/app/`) si aggiorna da solo a ogni push e i pulsanti di download puntano sempre all'ultima release.
 
 ## Costruire sul proprio computer
 ```
