@@ -1,0 +1,95 @@
+{
+  "name": "mnemo",
+  "productName": "Mnemo",
+  "version": "1.0.0",
+  "description": "Mnemo — studio con ripetizione dilazionata, esami simulati e scadenziario",
+  "main": "main.js",
+  "author": {
+    "name": "Matteo Piras",
+    "email": "mnemo@users.noreply.github.com"
+  },
+  "license": "UNLICENSED",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "dist:linux": "electron-builder --linux",
+    "dist:win": "electron-builder --win",
+    "dist": "electron-builder --linux --win"
+  },
+  "build": {
+    "appId": "it.matteopiras.mnemo",
+    "productName": "Mnemo",
+    "files": [
+      "main.js",
+      "app/**/*",
+      "package.json"
+    ],
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "asar": true,
+    "linux": {
+      "target": [
+        "AppImage",
+        "deb"
+      ],
+      "icon": "build/icons",
+      "category": "Education",
+      "maintainer": "Matteo Piras",
+      "synopsis": "Studio con flashcard, quiz ed esami simulati",
+      "desktop": {
+        "entry": {
+          "Name": "Mnemo",
+          "Comment": "Studio con flashcard, quiz ed esami simulati",
+          "StartupWMClass": "Mnemo"
+        }
+      },
+      "artifactName": "Mnemo-linux-${arch}.${ext}"
+    },
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "build/icon.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Mnemo",
+      "language": "1040",
+      "installerLanguages": [
+        "it_IT",
+        "en_US"
+      ],
+      "artifactName": "Mnemo-Setup-windows.${ext}"
+    },
+    "portable": {
+      "artifactName": "Mnemo-windows-portable.${ext}"
+    },
+    "publish": null
+  },
+  "devDependencies": {
+    "electron": "45.5.0",
+    "electron-builder": "26.18.0"
+  },
+  "homepage": "https://officialmatteopiras.github.io/Mnemo/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/OfficialMatteoPiras/Mnemo.git"
+  }
+}
