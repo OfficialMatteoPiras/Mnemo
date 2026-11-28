@@ -16,9 +16,9 @@
 ## Pubblicare una nuova versione
 1. Sostituisci `app/index.html` con la nuova versione di Mnemo.
 2. Alza `version` in `package.json` (es. `1.0.1`).
-3. Crea il tag e mandalo su GitHub:
+3. Fai commit e push: quando cambia la versione in `package.json`, GitHub costruisce e pubblica la release da solo.
    ```
-   git commit -am "Mnemo 1.0.1" && git tag v1.0.1 && git push && git push --tags
+   git commit -am "Mnemo 1.0.1" && git push
    ```
 GitHub Actions costruisce installer Windows, portable, AppImage e .deb e li allega alla release. Il sito si aggiorna da solo e i pulsanti di download puntano sempre all'ultima release.
 
