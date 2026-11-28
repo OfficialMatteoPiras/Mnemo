@@ -40,6 +40,9 @@ img{display:block;max-width:100%;height:auto}
 .top nav{display:flex;gap:24px;margin-left:auto;font-size:15px}
 .top nav a{text-decoration:none;color:var(--text-2)}
 .top nav a:hover{color:var(--text)}
+.top nav{align-items:center}
+.lang{font:600 13px 'Archivo',sans-serif;letter-spacing:.04em;height:30px;padding:0 10px;border-radius:8px;border:1.5px solid var(--border);background:var(--surface);color:var(--text);cursor:pointer}
+.lang:hover{border-color:var(--text-3)}
 
 /* pulsanti, come nell'app */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:48px;padding:0 22px;border-radius:var(--r);border:1.5px solid var(--border);background:var(--surface);color:var(--text);font:600 16px 'Archivo',sans-serif;text-decoration:none;white-space:nowrap;cursor:pointer;transition:transform .08s,box-shadow .08s,background .15s}
@@ -123,7 +126,7 @@ footer a{text-decoration:none}footer a:hover{color:var(--text)}
 @media (max-width:900px){
   .grid,.dl{grid-template-columns:1fr}
   .duo,.duo.flip{grid-template-columns:1fr;gap:28px}.duo.flip .txt{order:0}
-  .top nav a:not(.keep){display:none}
+  .top nav a:not(.keep){display:none}.top nav{gap:14px}
   section{padding-top:80px}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
@@ -143,9 +146,10 @@ footer a{text-decoration:none}footer a:hover{color:var(--text)}
   <div class="wrap">
     <a class="brand wide" href="#"><img src="icon.png" alt="">mnemo</a>
     <nav aria-label="Sezioni">
-      <a href="#funzioni">Funzioni</a>
-      <a href="#come">Come funziona</a>
+      <a href="#funzioni" data-en="Features">Funzioni</a>
+      <a href="#come" data-en="How it works">Come funziona</a>
       <a href="#download" class="keep">Download</a>
+      <button class="lang keep" id="lang" type="button" aria-label="Language / Lingua">EN</button>
       <a href="https://github.com/OfficialMatteoPiras/Mnemo" class="keep" aria-label="GitHub"><svg width="20" height="20"><use href="#i-gh"/></svg></a>
     </nav>
   </div>
@@ -154,18 +158,18 @@ footer a{text-decoration:none}footer a:hover{color:var(--text)}
 <main>
 <div class="hero">
   <div class="wrap">
-    <span class="pill"><b>Gratis</b> · Windows, Linux e browser · i dati restano sul tuo computer</span>
-    <h1 class="wide">Arriva <em>pronto</em> all'esame.</h1>
-    <p class="lead">Mnemo è un'app di studio con flashcard, quiz ed esercizi. Ogni giorno ti dice cosa ripassare, ti fa fare esami di prova e calcola quanto ti manca alla data dell'appello.</p>
+    <span class="pill" data-en="&lt;b&gt;Free&lt;/b&gt; · Windows, Linux and browser · your data stays on your computer"><b>Gratis</b> · Windows, Linux e browser · i dati restano sul tuo computer</span>
+    <h1 class="wide" data-en="Walk into the exam &lt;em&gt;ready&lt;/em&gt;.">Arriva <em>pronto</em> all'esame.</h1>
+    <p class="lead" data-en="Mnemo is a study app with flashcards, quizzes and exercises. Every day it tells you what to review, runs mock exams and works out how much is left before exam day.">Mnemo è un'app di studio con flashcard, quiz ed esercizi. Ogni giorno ti dice cosa ripassare, ti fa fare esami di prova e calcola quanto ti manca alla data dell'appello.</p>
     <div class="cta">
-      <a class="btn primary" id="heroDl" href="#download"><svg><use href="#i-down"/></svg><span>Scarica Mnemo</span></a>
-      <a class="btn" href="app/"><svg><use href="#i-globe"/></svg>Usalo nel browser</a>
+      <a class="btn primary" id="heroDl" href="#download"><svg><use href="#i-down"/></svg><span data-en="Download Mnemo">Scarica Mnemo</span></a>
+      <a class="btn" href="app/"><svg><use href="#i-globe"/></svg><span data-en="Use it in the browser">Usalo nel browser</span></a>
     </div>
-    <p class="cta-note" id="heroNote">Disponibile per Windows e Linux · <a href="#download">tutte le versioni</a></p>
+    <p class="cta-note" id="heroNote" data-en="Available for Windows and Linux · &lt;a href=&quot;#download&quot;&gt;all versions&lt;/a&gt;">Disponibile per Windows e Linux · <a href="#download">tutte le versioni</a></p>
     <div class="shot">
       <picture>
         <source srcset="img/home-dark.webp" media="(prefers-color-scheme: dark)">
-        <img src="img/home-light.webp" alt="La schermata Oggi di Mnemo: carte da ripassare, scadenze e blocchi di studio" width="1600" height="1000">
+        <img src="img/home-light.webp" alt="La schermata Oggi di Mnemo: carte da ripassare, scadenze e blocchi di studio" data-en-alt="Mnemo's Today screen: cards to review, deadlines and study blocks" width="1600" height="1000">
       </picture>
     </div>
   </div>
@@ -173,53 +177,53 @@ footer a{text-decoration:none}footer a:hover{color:var(--text)}
 
 <section id="funzioni">
   <div class="wrap">
-    <span class="eyebrow">Funzioni</span>
-    <h2 class="wide">Tutto quello che serve per preparare un esame.</h2>
-    <p class="sub">Non solo flashcard: ogni tipo di domanda che trovi allo scritto, in un posto solo.</p>
+    <span class="eyebrow" data-en="Features">Funzioni</span>
+    <h2 class="wide" data-en="Everything you need to prepare for an exam.">Tutto quello che serve per preparare un esame.</h2>
+    <p class="sub" data-en="Not just flashcards: every kind of question you&#x27;ll meet in a written exam, in one place.">Non solo flashcard: ogni tipo di domanda che trovi allo scritto, in un posto solo.</p>
     <div class="grid">
-      <article class="f"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 7v5l3 2"/><circle cx="12" cy="12" r="9"/></svg></div><h3>Ripasso al momento giusto</h3><p>L'algoritmo FSRS calcola quando rivedere ogni carta, poco prima che te la dimentichi, e accelera se l'esame si avvicina.</p></article>
-      <article class="f"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h3"/></svg></div><h3>Esami simulati</h3><p>Scegli argomenti, numero di domande e tempo. Correzione alla fine, voto in trentesimi e analisi degli errori.</p></article>
-      <article class="f"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></div><h3>Scadenziario</h3><p>Collega cartelle e carte a un appello: Mnemo ti dice quanto devi fare al giorno per finire in tempo.</p></article>
-      <article class="f"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h10M4 18h7"/><path d="m15 16 2 2 4-4"/></svg></div><h3>Sei tipi di domanda</h3><p>Domanda e risposta, crocette, vero/falso, testo da completare, risposta scritta ed esercizi con soluzione passo passo.</p></article>
-      <article class="f"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 4h10l6 6v10H4z"/><path d="M14 4v6h6"/></svg></div><h3>Note Obsidian, LaTeX e PDF</h3><p>Importi ed esporti Markdown, scrivi formule in LaTeX e alleghi gli appunti in PDF: alla risposta trovi il passaggio giusto.</p></article>
-      <article class="f"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m8 8-4 4 4 4M16 8l4 4-4 4"/></svg></div><h3>Repository GitHub e IA</h3><p>Sfoglia le note salvate su GitHub senza scaricarle, e genera domande dai tuoi appunti con un prompt già pronto per l'IA.</p></article>
+      <article class="f"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 7v5l3 2"/><circle cx="12" cy="12" r="9"/></svg></div><h3 data-en="Review at the right moment">Ripasso al momento giusto</h3><p data-en="The FSRS algorithm works out when to review each card, just before you&#x27;d forget it, and speeds up as the exam gets closer.">L'algoritmo FSRS calcola quando rivedere ogni carta, poco prima che te la dimentichi, e accelera se l'esame si avvicina.</p></article>
+      <article class="f"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h3"/></svg></div><h3 data-en="Mock exams">Esami simulati</h3><p data-en="Pick topics, number of questions and time. Graded at the end, with a score out of 30 and a review of your mistakes.">Scegli argomenti, numero di domande e tempo. Correzione alla fine, voto in trentesimi e analisi degli errori.</p></article>
+      <article class="f"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></div><h3 data-en="Exam planner">Scadenziario</h3><p data-en="Link folders and cards to an exam date: Mnemo tells you how much to do each day to finish in time.">Collega cartelle e carte a un appello: Mnemo ti dice quanto devi fare al giorno per finire in tempo.</p></article>
+      <article class="f"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h10M4 18h7"/><path d="m15 16 2 2 4-4"/></svg></div><h3 data-en="Six question types">Sei tipi di domanda</h3><p data-en="Question and answer, multiple choice, true/false, fill in the blanks, written answers and exercises with step-by-step solutions.">Domanda e risposta, crocette, vero/falso, testo da completare, risposta scritta ed esercizi con soluzione passo passo.</p></article>
+      <article class="f"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 4h10l6 6v10H4z"/><path d="M14 4v6h6"/></svg></div><h3 data-en="Obsidian notes, LaTeX and PDF">Note Obsidian, LaTeX e PDF</h3><p data-en="Import and export Markdown, write formulas in LaTeX and attach your PDF notes: next to each answer you&#x27;ll find the right passage.">Importi ed esporti Markdown, scrivi formule in LaTeX e alleghi gli appunti in PDF: alla risposta trovi il passaggio giusto.</p></article>
+      <article class="f"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m8 8-4 4 4 4M16 8l4 4-4 4"/></svg></div><h3 data-en="GitHub repositories and AI">Repository GitHub e IA</h3><p data-en="Browse notes stored on GitHub without downloading them, and generate questions from your notes with a ready-made AI prompt.">Sfoglia le note salvate su GitHub senza scaricarle, e genera domande dai tuoi appunti con un prompt già pronto per l'IA.</p></article>
     </div>
   </div>
 </section>
 
 <section id="come">
   <div class="wrap">
-    <span class="eyebrow">Come funziona</span>
-    <h2 class="wide">Studi, rispondi, Mnemo si ricorda per te.</h2>
+    <span class="eyebrow" data-en="How it works">Come funziona</span>
+    <h2 class="wide" data-en="You study, you answer, Mnemo remembers for you.">Studi, rispondi, Mnemo si ricorda per te.</h2>
 
     <div class="duo">
       <div class="txt">
-        <span class="eyebrow">Studio</span>
-        <h3 class="wide">Ogni risposta cambia il piano.</h3>
-        <p>Dopo ogni carta dici quanto ti è riuscita. Le carte difficili tornano presto, quelle che sai bene si allontanano.</p>
-        <ul><li>Spiegazione subito sotto la risposta</li><li>Formule e immagini dentro le carte</li><li>Il passaggio degli appunti che risponde alla domanda</li></ul>
+        <span class="eyebrow" data-en="Study">Studio</span>
+        <h3 class="wide" data-en="Every answer changes the plan.">Ogni risposta cambia il piano.</h3>
+        <p data-en="After each card you say how well it went. Hard cards come back soon, the ones you know well drift further away.">Dopo ogni carta dici quanto ti è riuscita. Le carte difficili tornano presto, quelle che sai bene si allontanano.</p>
+        <ul><li data-en="Explanation right below the answer">Spiegazione subito sotto la risposta</li><li data-en="Formulas and images inside the cards">Formule e immagini dentro le carte</li><li data-en="The passage in your notes that answers the question">Il passaggio degli appunti che risponde alla domanda</li></ul>
       </div>
-      <div class="frame"><picture><source srcset="img/study-dark.webp" media="(prefers-color-scheme: dark)"><img src="img/study2-light.webp" alt="Una carta vero/falso con la spiegazione" loading="lazy" width="1600" height="1000"></picture></div>
+      <div class="frame"><picture><source srcset="img/study-dark.webp" media="(prefers-color-scheme: dark)"><img src="img/study2-light.webp" alt="Una carta vero/falso con la spiegazione" data-en-alt="A true/false card with its explanation" loading="lazy" width="1600" height="1000"></picture></div>
     </div>
 
     <div class="duo flip">
       <div class="txt">
-        <span class="eyebrow">Esame</span>
-        <h3 class="wide">Prova l'esame prima dell'esame.</h3>
-        <p>Scegli le cartelle, i tipi di domanda, quante domande e quanto tempo. Alla consegna vedi il voto e dove hai sbagliato.</p>
-        <ul><li>Fino a centinaia di domande, miste o per argomento</li><li>Penalità per le risposte sbagliate, se il tuo esame le ha</li><li>Indice di preparazione per ogni corso</li></ul>
+        <span class="eyebrow" data-en="Exam">Esame</span>
+        <h3 class="wide" data-en="Take the exam before the exam.">Prova l'esame prima dell'esame.</h3>
+        <p data-en="Choose the folders, question types, how many questions and how much time. When you hand it in you see your score and where you went wrong.">Scegli le cartelle, i tipi di domanda, quante domande e quanto tempo. Alla consegna vedi il voto e dove hai sbagliato.</p>
+        <ul><li data-en="Up to hundreds of questions, mixed or by topic">Fino a centinaia di domande, miste o per argomento</li><li data-en="Penalties for wrong answers, if your exam has them">Penalità per le risposte sbagliate, se il tuo esame le ha</li><li data-en="Readiness score for every course">Indice di preparazione per ogni corso</li></ul>
       </div>
-      <div class="frame"><img src="img/exam-light.webp" alt="Le impostazioni di un esame di prova" loading="lazy" width="1600" height="1000"></div>
+      <div class="frame"><img src="img/exam-light.webp" alt="Le impostazioni di un esame di prova" data-en-alt="Settings for a mock exam" loading="lazy" width="1600" height="1000"></div>
     </div>
 
     <div class="duo">
       <div class="txt">
-        <span class="eyebrow">Libreria</span>
-        <h3 class="wide">Organizzato come i tuoi corsi.</h3>
-        <p>Blocchi per i corsi, cartelle per i capitoli, sottocartelle quante ne vuoi. Cestino e archivio per non perdere niente.</p>
-        <ul><li>Importi cartelle intere di note Markdown</li><li>Esporti tutto con un clic</li><li>Tema chiaro e scuro, italiano e inglese</li></ul>
+        <span class="eyebrow" data-en="Library">Libreria</span>
+        <h3 class="wide" data-en="Organised like your courses.">Organizzato come i tuoi corsi.</h3>
+        <p data-en="Blocks for courses, folders for chapters, as many subfolders as you like. Bin and archive so nothing gets lost.">Blocchi per i corsi, cartelle per i capitoli, sottocartelle quante ne vuoi. Cestino e archivio per non perdere niente.</p>
+        <ul><li data-en="Import whole folders of Markdown notes">Importi cartelle intere di note Markdown</li><li data-en="Export everything in one click">Esporti tutto con un clic</li><li data-en="Light and dark theme, Italian and English">Tema chiaro e scuro, italiano e inglese</li></ul>
       </div>
-      <div class="frame"><picture><source srcset="img/library-dark.webp" media="(prefers-color-scheme: dark)"><img src="img/library-light.webp" alt="La libreria con cartelle e carte" loading="lazy" width="1600" height="1000"></picture></div>
+      <div class="frame"><picture><source srcset="img/library-dark.webp" media="(prefers-color-scheme: dark)"><img src="img/library-light.webp" alt="La libreria con cartelle e carte" data-en-alt="The library with folders and cards" loading="lazy" width="1600" height="1000"></picture></div>
     </div>
   </div>
 </section>
@@ -228,51 +232,51 @@ footer a{text-decoration:none}footer a:hover{color:var(--text)}
   <div class="wrap">
     <header>
       <span class="eyebrow">Download</span>
-      <h2 class="wide">Scarica Mnemo.</h2>
-      <p class="sub">Gratis, senza account. I tuoi dati restano sul tuo computer.</p>
+      <h2 class="wide" data-en="Download Mnemo.">Scarica Mnemo.</h2>
+      <p class="sub" data-en="Free, no account. Your data stays on your computer.">Gratis, senza account. I tuoi dati restano sul tuo computer.</p>
     </header>
     <div class="dl">
       <article class="card" data-os="win">
-        <div class="os"><svg><use href="#i-win"/></svg><h3>Windows</h3><span class="tag">Il tuo sistema</span></div>
-        <p class="what">Windows 10 e 11, 64 bit.</p>
+        <div class="os"><svg><use href="#i-win"/></svg><h3>Windows</h3><span class="tag" data-en="Your system">Il tuo sistema</span></div>
+        <p class="what" data-en="Windows 10 and 11, 64-bit.">Windows 10 e 11, 64 bit.</p>
         <div class="btns">
-          <a class="btn primary" data-asset="Mnemo-Setup-windows.exe"><svg><use href="#i-down"/></svg>Installer (.exe)</a>
-          <a class="btn" data-asset="Mnemo-windows-portable.exe">Portable, senza installare</a>
+          <a class="btn primary" data-asset="Mnemo-Setup-windows.exe"><svg><use href="#i-down"/></svg><span data-en="Installer (.exe)">Installer (.exe)</span></a>
+          <a class="btn" data-asset="Mnemo-windows-portable.exe" data-en="Portable, no install">Portable, senza installare</a>
         </div>
-        <small>Al primo avvio Windows può mostrare «Windows ha protetto il PC»: l'app non è firmata. Clicca <b>Ulteriori informazioni → Esegui comunque</b>.</small>
+        <small data-en="On first launch Windows may show “Windows protected your PC”: the app isn&#x27;t signed. Click &lt;b&gt;More info → Run anyway&lt;/b&gt;.">Al primo avvio Windows può mostrare «Windows ha protetto il PC»: l'app non è firmata. Clicca <b>Ulteriori informazioni → Esegui comunque</b>.</small>
       </article>
       <article class="card" data-os="linux">
-        <div class="os"><svg><use href="#i-linux"/></svg><h3>Linux</h3><span class="tag">Il tuo sistema</span></div>
-        <p class="what">Ubuntu, Debian, Mint e le altre distribuzioni a 64 bit.</p>
+        <div class="os"><svg><use href="#i-linux"/></svg><h3>Linux</h3><span class="tag" data-en="Your system">Il tuo sistema</span></div>
+        <p class="what" data-en="Ubuntu, Debian, Mint and other 64-bit distributions.">Ubuntu, Debian, Mint e le altre distribuzioni a 64 bit.</p>
         <div class="btns">
           <a class="btn primary" data-asset="Mnemo-linux-amd64.deb"><svg><use href="#i-down"/></svg>Ubuntu / Debian (.deb)</a>
-          <a class="btn" data-asset="Mnemo-linux-x86_64.AppImage">AppImage, ogni distribuzione</a>
+          <a class="btn" data-asset="Mnemo-linux-x86_64.AppImage" data-en="AppImage, any distribution">AppImage, ogni distribuzione</a>
         </div>
-        <small>.deb: <code>sudo apt install ./Mnemo-linux-amd64.deb</code><br>AppImage: rendilo eseguibile e aprilo; su Ubuntu recenti può servire <code>libfuse2</code>.</small>
+        <small data-en=".deb: &lt;code&gt;sudo apt install ./Mnemo-linux-amd64.deb&lt;/code&gt;&lt;br&gt;AppImage: make it executable and open it; recent Ubuntu may need &lt;code&gt;libfuse2&lt;/code&gt;.">.deb: <code>sudo apt install ./Mnemo-linux-amd64.deb</code><br>AppImage: rendilo eseguibile e aprilo; su Ubuntu recenti può servire <code>libfuse2</code>.</small>
       </article>
       <article class="card" data-os="web">
-        <div class="os"><svg><use href="#i-globe"/></svg><h3>Browser</h3><span class="tag">Il tuo sistema</span></div>
-        <p class="what">Su qualsiasi computer, anche Mac, senza installare nulla.</p>
+        <div class="os"><svg><use href="#i-globe"/></svg><h3>Browser</h3><span class="tag" data-en="Your system">Il tuo sistema</span></div>
+        <p class="what" data-en="On any computer, Mac included, nothing to install.">Su qualsiasi computer, anche Mac, senza installare nulla.</p>
         <div class="btns">
-          <a class="btn primary" href="app/"><svg><use href="#i-globe"/></svg>Apri Mnemo online</a>
-          <a class="btn" href="app/index.html" download="Mnemo.html">Scarica il file HTML</a>
+          <a class="btn primary" href="app/"><svg><use href="#i-globe"/></svg><span data-en="Open Mnemo online">Apri Mnemo online</span></a>
+          <a class="btn" href="app/index.html" download="Mnemo.html" data-en="Download the HTML file">Scarica il file HTML</a>
         </div>
-        <small>I dati restano nel browser che usi. Il file HTML funziona anche offline: basta aprirlo con doppio clic.</small>
+        <small data-en="Your data stays in the browser you use. The HTML file also works offline: just double-click it.">I dati restano nel browser che usi. Il file HTML funziona anche offline: basta aprirlo con doppio clic.</small>
       </article>
     </div>
-    <p class="ver" id="ver">Ultima versione su <a href="https://github.com/OfficialMatteoPiras/Mnemo/releases/latest">GitHub Releases</a></p>
+    <p class="ver" id="ver" data-en="Latest version on &lt;a href=&quot;https://github.com/OfficialMatteoPiras/Mnemo/releases/latest&quot;&gt;GitHub Releases&lt;/a&gt;">Ultima versione su <a href="https://github.com/OfficialMatteoPiras/Mnemo/releases/latest">GitHub Releases</a></p>
   </div>
 </section>
 
 <section id="faq">
   <div class="wrap">
-    <h2 class="wide" style="text-align:center">Domande frequenti</h2>
+    <h2 class="wide" style="text-align:center" data-en="Frequently asked questions">Domande frequenti</h2>
     <div class="faq">
-      <details><summary>Dove finiscono i miei dati?</summary><p>Sul tuo computer, mai su un server. Nell'app desktop sono in <code>%APPDATA%\Mnemo</code> su Windows e in <code>~/.config/Mnemo</code> su Linux; nella versione web restano nel browser. Fai ogni tanto un backup da Impostazioni.</p></details>
-      <details><summary>Posso passare dalla versione web all'app?</summary><p>Sì: nella versione web vai su <b>Impostazioni → Scarica backup</b>, poi nell'app <b>Impostazioni → Ripristina backup</b>.</p></details>
-      <details><summary>Come aggiorno l'app?</summary><p>Scarica la nuova versione da questa pagina e installala sopra la vecchia. Le carte, le scadenze e le impostazioni restano.</p></details>
-      <details><summary>Posso importare le mie note di Obsidian?</summary><p>Sì, file singoli o cartelle intere di Markdown. Mnemo riconosce domande, risposte, crocette e formule LaTeX; la sintassi è spiegata nell'app, in Impostazioni.</p></details>
-      <details><summary>Funziona su Mac?</summary><p>Per ora c'è la versione per browser, che funziona anche su Mac. Un'app nativa per macOS non è ancora disponibile.</p></details>
+      <details><summary data-en="Where does my data go?">Dove finiscono i miei dati?</summary><p data-en="On your computer, never on a server. In the desktop app it lives in &lt;code&gt;%APPDATA%\Mnemo&lt;/code&gt; on Windows and &lt;code&gt;~/.config/Mnemo&lt;/code&gt; on Linux; in the web version it stays in the browser. Make a backup from Settings every now and then.">Sul tuo computer, mai su un server. Nell'app desktop sono in <code>%APPDATA%\Mnemo</code> su Windows e in <code>~/.config/Mnemo</code> su Linux; nella versione web restano nel browser. Fai ogni tanto un backup da Impostazioni.</p></details>
+      <details><summary data-en="Can I move from the web version to the app?">Posso passare dalla versione web all'app?</summary><p data-en="Yes: in the web version go to &lt;b&gt;Settings → Download backup&lt;/b&gt;, then in the app &lt;b&gt;Settings → Restore backup&lt;/b&gt;.">Sì: nella versione web vai su <b>Impostazioni → Scarica backup</b>, poi nell'app <b>Impostazioni → Ripristina backup</b>.</p></details>
+      <details><summary data-en="How do I update the app?">Come aggiorno l'app?</summary><p data-en="Download the new version from this page and install it over the old one. Your cards, deadlines and settings stay.">Scarica la nuova versione da questa pagina e installala sopra la vecchia. Le carte, le scadenze e le impostazioni restano.</p></details>
+      <details><summary data-en="Can I import my Obsidian notes?">Posso importare le mie note di Obsidian?</summary><p data-en="Yes, single files or whole folders of Markdown. Mnemo recognises questions, answers, multiple choice and LaTeX formulas; the syntax is explained in the app, under Settings.">Sì, file singoli o cartelle intere di Markdown. Mnemo riconosce domande, risposte, crocette e formule LaTeX; la sintassi è spiegata nell'app, in Impostazioni.</p></details>
+      <details><summary data-en="Does it work on Mac?">Funziona su Mac?</summary><p data-en="For now there&#x27;s the browser version, which works on Mac too. A native macOS app isn&#x27;t available yet.">Per ora c'è la versione per browser, che funziona anche su Mac. Un'app nativa per macOS non è ancora disponibile.</p></details>
     </div>
   </div>
 </section>
@@ -281,13 +285,17 @@ footer a{text-decoration:none}footer a:hover{color:var(--text)}
 <footer>
   <div class="wrap">
     <a class="brand wide" href="#"><img src="icon.png" alt="">mnemo</a>
-    <span>di Matteo Piras</span>
-    <nav><a href="https://github.com/OfficialMatteoPiras/Mnemo">GitHub</a><a href="https://github.com/OfficialMatteoPiras/Mnemo/releases">Tutte le versioni</a><a href="app/">Versione web</a></nav>
+    <span data-en="by Matteo Piras">di Matteo Piras</span>
+    <nav><a href="https://github.com/OfficialMatteoPiras/Mnemo">GitHub</a><a href="https://github.com/OfficialMatteoPiras/Mnemo/releases" data-en="All versions">Tutte le versioni</a><a href="app/" data-en="Web version">Versione web</a></nav>
   </div>
 </footer>
 
 <script>
 const REPO='OfficialMatteoPiras/Mnemo';
+const META={it:{title:'Mnemo — studia con metodo',desc:"Mnemo è un'app di studio gratuita: flashcard con ripetizione dilazionata, quiz, esercizi, esami simulati e scadenziario. Per Windows, Linux e browser."},
+            en:{title:'Mnemo — study with a method',desc:'Mnemo is a free study app: spaced-repetition flashcards, quizzes, exercises, mock exams and an exam planner. For Windows, Linux and the browser.'}};
+let LANG=(()=>{try{const v=localStorage.getItem('mnemo-site-lang');if(v)return v}catch(e){}return /^it\b/i.test(navigator.language||'')?'it':'en'})();
+const L=(it,en)=>LANG==='en'?en:it;
 // link di download: sempre l'ultima release pubblicata
 document.querySelectorAll('[data-asset]').forEach(a=>a.href=`https://github.com/${REPO}/releases/latest/download/${a.dataset.asset}`);
 // riconosce il sistema e mette in evidenza il download giusto
@@ -295,12 +303,29 @@ const ua=navigator.userAgent, plat=(navigator.userAgentData&&navigator.userAgent
 const os=/Win/i.test(plat+ua)?'win':/Android|CrOS/i.test(ua)?'web':/Linux/i.test(plat+ua)?'linux':'web';
 document.querySelector(`.card[data-os="${os}"]`)?.classList.add('mine');
 const hero=document.getElementById('heroDl'),note=document.getElementById('heroNote');
-if(os==='win'){hero.href=`https://github.com/${REPO}/releases/latest/download/Mnemo-Setup-windows.exe`;hero.querySelector('span').textContent='Scarica per Windows';note.innerHTML='Windows 10 e 11 · <a href="#download">altre versioni</a>'}
-else if(os==='linux'){hero.href=`https://github.com/${REPO}/releases/latest/download/Mnemo-linux-amd64.deb`;hero.querySelector('span').textContent='Scarica per Linux';note.innerHTML='Pacchetto .deb per Ubuntu e Debian · <a href="#download">AppImage e altre versioni</a>'}
+if(os==='win')hero.href=`https://github.com/${REPO}/releases/latest/download/Mnemo-Setup-windows.exe`;
+else if(os==='linux')hero.href=`https://github.com/${REPO}/releases/latest/download/Mnemo-linux-amd64.deb`;
+let REL=null;
+function dynamic(){
+  const span=hero.querySelector('span');
+  if(os==='win'){span.textContent=L('Scarica per Windows','Download for Windows');note.innerHTML=L('Windows 10 e 11 · <a href="#download">altre versioni</a>','Windows 10 and 11 · <a href="#download">other versions</a>')}
+  else if(os==='linux'){span.textContent=L('Scarica per Linux','Download for Linux');note.innerHTML=L('Pacchetto .deb per Ubuntu e Debian · <a href="#download">AppImage e altre versioni</a>','.deb package for Ubuntu and Debian · <a href="#download">AppImage and other versions</a>')}
+  if(REL){const d=new Date(REL.published_at).toLocaleDateString(L('it-IT','en-GB'),{day:'numeric',month:'long',year:'numeric'});
+    document.getElementById('ver').innerHTML=L(`Versione <b>${REL.tag_name.replace(/^v/,'')}</b> del ${d} · <a href="${REL.html_url}">note di rilascio</a> · <a href="https://github.com/${REPO}/releases">versioni precedenti</a>`,`Version <b>${REL.tag_name.replace(/^v/,'')}</b>, ${d} · <a href="${REL.html_url}">release notes</a> · <a href="https://github.com/${REPO}/releases">previous versions</a>`)}
+}
+function applyLang(){
+  document.documentElement.lang=LANG;
+  document.querySelectorAll('[data-en]').forEach(el=>{if(el.dataset.it==null)el.dataset.it=el.innerHTML;el.innerHTML=LANG==='en'?el.dataset.en:el.dataset.it});
+  document.querySelectorAll('[data-en-alt]').forEach(el=>{if(el.dataset.itAlt==null)el.dataset.itAlt=el.alt;el.alt=LANG==='en'?el.dataset.enAlt:el.dataset.itAlt});
+  document.querySelectorAll('.shot img,.shot source,.frame img,.frame source').forEach(el=>{const k=el.tagName==='IMG'?'src':'srcset';if(el.dataset.itSrc==null)el.dataset.itSrc=el.getAttribute(k);el.setAttribute(k,LANG==='en'?el.dataset.itSrc.replace(/\.webp$/,'-en.webp'):el.dataset.itSrc)});
+  document.title=META[LANG].title;document.querySelector('meta[name=description]').content=META[LANG].desc;
+  const b=document.getElementById('lang');b.textContent=LANG==='en'?'IT':'EN';b.title=LANG==='en'?'Leggi in italiano':'Read in English';
+  dynamic();
+}
+document.getElementById('lang').onclick=()=>{LANG=LANG==='en'?'it':'en';try{localStorage.setItem('mnemo-site-lang',LANG)}catch(e){}applyLang()};
+applyLang();
 // numero e data dell'ultima versione
-fetch(`https://api.github.com/repos/${REPO}/releases/latest`).then(r=>r.ok?r.json():null).then(r=>{if(!r)return;
-  const d=new Date(r.published_at).toLocaleDateString('it-IT',{day:'numeric',month:'long',year:'numeric'});
-  document.getElementById('ver').innerHTML=`Versione <b>${r.tag_name.replace(/^v/,'')}</b> del ${d} · <a href="${r.html_url}">note di rilascio</a> · <a href="https://github.com/${REPO}/releases">versioni precedenti</a>`}).catch(()=>{});
+fetch(`https://api.github.com/repos/${REPO}/releases/latest`).then(r=>r.ok?r.json():null).then(r=>{if(r){REL=r;dynamic()}}).catch(()=>{});
 </script>
 </body>
 </html>
