@@ -1,0 +1,21 @@
+name: Proporre una funzione o una modifica
+description: Un'idea per migliorare Mnemo
+title: "[Proposta] "
+labels: ["proposta"]
+body:
+  - type: textarea
+    id: problema
+    attributes:
+      label: Che problema risolve?
+      description: Per esempio «quando preparo un esame mi serve…».
+    validations: {required: true}
+  - type: textarea
+    id: idea
+    attributes:
+      label: Come te la immagini
+    validations: {required: true}
+  - type: textarea
+    id: altro
+    attributes:
+      label: Altro
+      description: Esempi, immagini, app che lo fanno già.

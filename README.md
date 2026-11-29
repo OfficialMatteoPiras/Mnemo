@@ -13,22 +13,21 @@
 | `index.html`, `img/`, `fonts/` | Pagina web pubblicata su GitHub Pages (dal branch `main`, cartella principale) |
 | `.github/workflows/build.yml` | Costruisce e pubblica le release |
 
-## Pubblicare una nuova versione
-1. Sostituisci `app/index.html` con la nuova versione di Mnemo.
-2. Alza `version` in `package.json` (es. `1.0.1`).
-3. Fai commit e push: quando cambia la versione in `package.json`, GitHub costruisce e pubblica la release da solo.
-   ```
-   git commit -am "Mnemo 1.0.1" && git push
-   ```
-GitHub Actions costruisce installer Windows, portable, AppImage e .deb e li allega alla release. Il sito (e la versione web su `/app/`) si aggiorna da solo a ogni push e i pulsanti di download puntano sempre all'ultima release.
+## Segnalare un problema o proporre una modifica
+Mnemo è mantenuto da [@OfficialMatteoPiras](https://github.com/OfficialMatteoPiras): le nuove versioni le pubblica solo lui. Tutti possono però contribuire:
 
-## Costruire sul proprio computer
+- **Hai trovato un errore?** Apri una [segnalazione di problema](https://github.com/OfficialMatteoPiras/Mnemo/issues/new?template=problema.yml).
+- **Hai un'idea o vuoi una funzione?** Apri una [proposta](https://github.com/OfficialMatteoPiras/Mnemo/issues/new?template=proposta.yml).
+- **Vuoi proporre direttamente del codice?** Fai un fork e apri una pull request: viene letta e, se va bene, unita e pubblicata nella versione successiva.
+
+Le istruzioni complete sono in [CONTRIBUTING.md](CONTRIBUTING.md).
+
+## Provare Mnemo dal codice
 ```
 npm install
-npm start            # prova senza installare
-npm run dist:win     # su Windows
-npm run dist:linux   # su Linux
+npm start            # apre l'app desktop senza installarla
 ```
+La versione web è il solo file `app/index.html`: si apre con un doppio clic.
 
 ## Dove sono i dati
 Windows `%APPDATA%\Mnemo` · Linux `~/.config/Mnemo` · Web: nel browser. Backup e ripristino da **Impostazioni**.
