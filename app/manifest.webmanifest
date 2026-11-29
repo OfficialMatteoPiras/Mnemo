@@ -1,0 +1,17 @@
+{
+  "name": "Mnemo",
+  "short_name": "Mnemo",
+  "description": "Flashcard, quiz, esercizi ed esami di prova con un piano di studio verso l'esame.",
+  "lang": "it",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#E8E8E5",
+  "theme_color": "#E8E8E5",
+  "categories": ["education", "productivity"],
+  "icons": [
+    { "src": "icon.png", "sizes": "256x256", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ]
+}
