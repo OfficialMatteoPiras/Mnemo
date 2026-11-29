@@ -1,7 +1,8 @@
 // Mnemo — versione desktop (Electron) per Windows e Linux.
 // L'app è lo stesso file HTML del sito, servito da un protocollo interno "mnemo://app"
 // così i dati (IndexedDB) restano sempre allo stesso posto, qualunque sia la cartella di installazione.
-const { app, BrowserWindow, Menu, shell, protocol, nativeTheme, net } = require('electron');
+const { app, BrowserWindow, Menu, shell, protocol, nativeTheme, net, ipcMain } = require('electron');
+const { execFile, execFileSync } = require('child_process');
 const path = require('path');
 const fs = require('fs');
 const { pathToFileURL } = require('url');
@@ -27,6 +28,36 @@ function saveState() {
   try { fs.writeFileSync(stateFile(), JSON.stringify({ ...b, maximized: win.isMaximized() })); } catch {}
 }
 
+/* ---------- Total Focus ---------- */
+let focusLock = false;
+let gnomeBanners = null; // valore originale delle notifiche GNOME, per ripristinarlo
+function linuxDnd(on) {
+  if (process.platform !== 'linux') return;
+  const key = ['org.gnome.desktop.notifications', 'show-banners'];
+  if (on) {
+    execFile('gsettings', ['get', ...key], (err, out) => {
+      if (err) return;
+      gnomeBanners = String(out).trim();
+      execFile('gsettings', ['set', ...key, 'false'], () => {});
+    });
+  } else if (gnomeBanners !== null) {
+    execFile('gsettings', ['set', ...key, gnomeBanners], () => {});
+    gnomeBanners = null;
+  }
+}
+ipcMain.handle('focus-lock', (_e, on) => {
+  focusLock = !!on;
+  if (win && !win.isDestroyed()) {
+    win.setFullScreen(focusLock);
+    win.setAlwaysOnTop(focusLock, 'screen-saver');
+  }
+  linuxDnd(focusLock);
+  return true;
+});
+app.on('will-quit', () => {
+  if (gnomeBanners !== null) { try { execFileSync('gsettings', ['set', 'org.gnome.desktop.notifications', 'show-banners', gnomeBanners]); } catch {} }
+});
+
 function createWindow() {
   const st = loadState();
   win = new BrowserWindow({
@@ -37,12 +68,17 @@ function createWindow() {
     backgroundColor: nativeTheme.shouldUseDarkColors ? '#141414' : '#ebebe7',
     autoHideMenuBar: true,
     show: false,
-    webPreferences: { contextIsolation: true, nodeIntegration: false, sandbox: true, spellcheck: false, plugins: true },
+    webPreferences: { preload: path.join(__dirname, 'preload.js'), contextIsolation: true, nodeIntegration: false, sandbox: true, spellcheck: false, plugins: true },
   });
   win.setMenuBarVisibility(false);
   if (st.maximized) win.maximize();
   win.once('ready-to-show', () => win.show());
-  win.on('close', saveState);
+  win.on('close', (e) => {
+    // durante il Total Focus la finestra non si chiude: l'app chiede di rispondere a una domanda
+    if (focusLock) { e.preventDefault(); win.webContents.send('close-blocked'); return; }
+    saveState();
+  });
+  win.on('leave-full-screen', () => { if (focusLock) win.setFullScreen(true); });
 
   // i link esterni (GitHub, siti) si aprono nel browser di sistema, non dentro Mnemo
   win.webContents.setWindowOpenHandler(({ url }) => {

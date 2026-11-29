@@ -21,6 +21,7 @@
     "productName": "Mnemo",
     "files": [
       "main.js",
+      "preload.js",
       "app/**/*",
       "package.json"
     ],
