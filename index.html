@@ -370,9 +370,17 @@ document.getElementById('lang').onclick=()=>{LANG=LANG==='en'?'it':'en';try{loca
 const bar=document.getElementById('bar'),pill=document.getElementById('pill'),ind=pill.querySelector('.ind');
 const links=[...pill.querySelectorAll('a')],secs=links.map(a=>document.querySelector(a.getAttribute('href')));
 function moveInd(){const a=pill.querySelector('a.on');if(!a||!a.offsetWidth)return;ind.style.setProperty('--ix',a.offsetLeft-4+'px');ind.style.setProperty('--iw',a.offsetWidth+'px');ind.style.left='4px'}
-function onScroll(){bar.classList.toggle('scrolled',scrollY>8);let k=0;secs.forEach((s,i)=>{if(s&&i>0&&s.getBoundingClientRect().top<160)k=i});
+function setActive(k){links.forEach((a,i)=>{a.classList.toggle('on',i===k);if(i===k)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current')});moveInd()}
+/* al clic la voce si accende subito; mentre la pagina scorre fino alla sezione il menu non "rincorre" lo scorrimento */
+let spyOff=false,spyT=null,spyTarget=null;
+const arrived=()=>{if(!spyTarget)return true;const top=spyTarget.getBoundingClientRect().top,atEnd=innerHeight+scrollY>=document.documentElement.scrollHeight-4;return atEnd||(spyTarget.id==='top'?scrollY<4:Math.abs(top-96)<12)};
+function unlock(){spyOff=false;spyTarget=null;clearTimeout(spyT)}
+function lockSpy(el){spyOff=true;spyTarget=el;clearTimeout(spyT);spyT=setTimeout(unlock,2500)}
+addEventListener('scrollend',()=>{if(spyOff&&arrived())unlock()});
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const h=a.getAttribute('href'),k=links.findIndex(l=>l.getAttribute('href')===h);if(k<0)return;setActive(k);lockSpy(document.querySelector(h))});
+function onScroll(){bar.classList.toggle('scrolled',scrollY>8);if(spyOff)return;let k=0;secs.forEach((s,i)=>{if(s&&i>0&&s.getBoundingClientRect().top<160)k=i});
   if(innerHeight+scrollY>=document.documentElement.scrollHeight-4)k=links.length-1;
-  links.forEach((a,i)=>{a.classList.toggle('on',i===k);if(i===k)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current')});moveInd()}
+  setActive(k)}
 addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',moveInd);
 
 /* menu su telefono */
