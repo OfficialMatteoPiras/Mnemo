@@ -464,8 +464,8 @@ h2.sec{font-size:22px;font-weight:800;text-transform:none;letter-spacing:-.02em;
 .tb-goal:hover{background:var(--surface)}
 .main .page{padding-top:20px;padding-bottom:140px;animation:pagein .32s var(--ease)}
 @keyframes pagein{from{opacity:0;transform:translateY(10px)}}
-.dock{position:fixed;left:50%;bottom:22px;z-index:35;display:flex;align-items:center;gap:4px;padding:7px;border-radius:999px;background:#161616;border:1.5px solid #161616;box-shadow:0 18px 40px -12px rgb(0 0 0 / .45),3px 3px 0 rgb(0 0 0 / .9);transform:translateX(-50%);transition:transform .35s var(--ease),opacity .25s}
-[data-theme="dark"] .dock{border-color:#2f2f2c;background:#0b0b0b}
+.dock{position:fixed;left:50%;bottom:22px;z-index:35;display:flex;align-items:center;gap:4px;padding:7px;border-radius:999px;background:var(--surface);border:1.5px solid #161616;box-shadow:0 18px 40px -16px rgb(0 0 0 / .28),3px 3px 0 #161616;transform:translateX(-50%);transition:transform .35s var(--ease),opacity .25s}
+[data-theme="dark"] .dock{background:var(--surface);border-color:var(--border);box-shadow:0 18px 40px -12px rgb(0 0 0 / .6),3px 3px 0 #000}
 
 /* ---------- Focus (pomodoro) ---------- */
 .tb-pomo{display:inline-flex;align-items:center;gap:7px;height:36px;padding:0 13px;border-radius:99px;border:1.5px solid var(--border);background:var(--surface);color:var(--text-2);font:600 14px var(--font);cursor:pointer}
@@ -513,14 +513,14 @@ h2.sec{font-size:22px;font-weight:800;text-transform:none;letter-spacing:-.02em;
 ::-webkit-scrollbar-thumb{background:var(--surface-3);border-radius:99px;border:3px solid transparent;background-clip:padding-box;min-height:40px}
 ::-webkit-scrollbar-thumb:hover{background:var(--text-3);background-clip:padding-box}
 ::-webkit-scrollbar-corner,::-webkit-scrollbar-button{display:none;background:transparent}
-.dock-btn{position:relative;display:inline-flex;align-items:center;gap:0;height:46px;padding:0 13px;border:0;border-radius:999px;background:transparent;color:#9b9b93;cursor:pointer;font:600 14px var(--font);transition:background .25s var(--ease),color .2s,padding .25s var(--ease)}
-.dock-btn:hover{color:#F7F7F5;background:rgb(255 255 255 / .08)}
+.dock-btn{position:relative;display:inline-flex;align-items:center;gap:0;height:46px;padding:0 13px;border:0;border-radius:999px;background:transparent;color:var(--text-2);cursor:pointer;font:600 14px var(--font);transition:background .25s var(--ease),color .2s,padding .25s var(--ease)}
+.dock-btn:hover{color:var(--text);background:var(--surface-2)}
 .dock-btn .dl{max-width:0;overflow:hidden;white-space:nowrap;opacity:0;transition:max-width .3s var(--ease),opacity .2s,margin .3s var(--ease)}
 .dock-btn.on{background:var(--accent);color:#161616;padding:0 18px 0 15px}
 .dock-btn.on .dl{max-width:140px;opacity:1;margin-left:8px}
 .dock-btn:focus-visible,.dock-add:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-.dock-badge{position:absolute;top:5px;right:4px;min-width:17px;height:17px;padding:0 4px;border-radius:999px;background:var(--accent);color:#161616;font-size:10.5px;font-weight:700;display:grid;place-items:center;border:2px solid #161616}
-.dock-sep{width:1px;height:26px;background:rgb(255 255 255 / .14);margin:0 4px}
+.dock-badge{position:absolute;top:5px;right:4px;min-width:17px;height:17px;padding:0 4px;border-radius:999px;background:var(--accent);color:#161616;font-size:10.5px;font-weight:700;display:grid;place-items:center;border:2px solid var(--surface)}
+.dock-sep{width:1px;height:26px;background:var(--border);margin:0 4px}
 .dock-add{width:46px;height:46px;border-radius:50%;border:0;background:#F7F7F5;color:#161616;display:grid;place-items:center;cursor:pointer;transition:transform .2s var(--ease),background .15s}
 .dock-add:hover{transform:rotate(90deg);background:var(--accent)}
 .bulk{bottom:96px}
