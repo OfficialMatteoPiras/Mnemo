@@ -1,28 +1,28 @@
-# Contribuire a Mnemo
+# Contributing to Mnemo
 
-Grazie per voler migliorare Mnemo. Il progetto è mantenuto da [@OfficialMatteoPiras](https://github.com/OfficialMatteoPiras), che decide cosa entra e quando esce una nuova versione.
+Thanks for helping improve Mnemo. The project is maintained by [@OfficialMatteoPiras](https://github.com/OfficialMatteoPiras), who decides what gets merged and when a new version is released.
 
-## Segnalare un problema
-Apri una [segnalazione](https://github.com/OfficialMatteoPiras/Mnemo/issues/new?template=problema.yml) e indica:
-- dove usi Mnemo (Windows, Linux, browser) e quale versione (Impostazioni → in fondo, o la pagina di download);
-- cosa hai fatto, cosa ti aspettavi e cosa è successo invece;
-- se puoi, uno screenshot.
+## Reporting a problem
+Open a [bug report](https://github.com/OfficialMatteoPiras/Mnemo/issues/new?template=bug_report.yml) and include:
+- where you use Mnemo (Windows, Linux, browser) and which version;
+- what you did, what you expected and what happened instead;
+- a screenshot, if you can.
 
-Non allegare il tuo backup se contiene appunti personali.
+Please don't attach your backup if it contains personal notes.
 
-## Proporre una funzione o una modifica
-Apri una [proposta](https://github.com/OfficialMatteoPiras/Mnemo/issues/new?template=proposta.yml): spiega il problema che risolve e come la useresti. Se ne parla lì prima di scrivere codice.
+## Suggesting a feature or a change
+Open a [feature request](https://github.com/OfficialMatteoPiras/Mnemo/issues/new?template=feature_request.yml): describe the problem it solves and how you would use it. We discuss it there before any code is written.
 
-## Proporre del codice (pull request)
-1. Fai un fork della repository e crea un ramo per la modifica.
-2. L'app è tutta in `app/index.html`; la parte desktop è in `main.js` e `preload.js`; il sito è `index.html` nella cartella principale.
-3. Provala: `npm install` e `npm start` per l'app desktop, oppure apri `app/index.html` nel browser.
-4. **Non cambiare `version` in `package.json`**: la numerazione e le release le gestisce il maintainer.
-5. Apri la pull request descrivendo cosa cambia, con uno screenshot se tocca l'interfaccia.
+## Proposing code (pull requests)
+1. Fork the repository and create a branch for your change.
+2. The app lives in `app/index.html`; the desktop part is `main.js` and `preload.js`; the website is `index.html` in the root folder.
+3. Test it: `npm install` and `npm start` for the desktop app, or open `app/index.html` in a browser.
+4. **Don't change `version` in `package.json`**: version numbers and releases are handled by the maintainer.
+5. Open the pull request describing what changes, with a screenshot if it touches the interface.
 
-Le pull request non pubblicano nulla: le release partono solo quando il maintainer aggiorna la versione sul ramo `main`.
+Pull requests never publish anything: releases only start when the maintainer bumps the version on `main`.
 
-## Per il maintainer: pubblicare una versione
-1. Sostituisci `app/index.html` con la nuova versione di Mnemo.
-2. Alza `version` in `package.json`.
-3. Commit e push su `main`: GitHub Actions costruisce installer Windows, portable, AppImage e .deb e crea la release. Il sito si aggiorna a ogni push.
+## For the maintainer: publishing a version
+1. Replace `app/index.html` with the new build of Mnemo.
+2. Bump `version` in `package.json`.
+3. Commit and push to `main`. GitHub Actions builds the Windows installer, the portable version, the AppImage and the .deb, and creates the release. The website updates on every push.

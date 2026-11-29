@@ -1,7 +1,7 @@
-## Cosa cambia
-<!-- Breve descrizione della modifica e del problema che risolve. Collega la segnalazione: «Risolve #123». -->
+## What changes
+<!-- Short description of the change and the problem it solves. Link the issue: "Fixes #123". -->
 
-## Come l'hai provata
-<!-- Windows / Linux / browser; screenshot se tocca l'interfaccia. -->
+## How you tested it
+<!-- Windows / Linux / browser; a screenshot if it touches the interface. -->
 
-- [ ] Non ho cambiato `version` in `package.json` (le release le gestisce il maintainer).
+- [ ] I didn't change `version` in `package.json` (releases are handled by the maintainer).

@@ -1,0 +1,21 @@
+name: Feature request
+description: An idea to make Mnemo better
+title: "[Feature] "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem does it solve?
+      description: For example "when I prepare for an exam I need to…".
+    validations: {required: true}
+  - type: textarea
+    id: idea
+    attributes:
+      label: How do you picture it?
+    validations: {required: true}
+  - type: textarea
+    id: more
+    attributes:
+      label: Anything else
+      description: Examples, images, apps that already do it.
