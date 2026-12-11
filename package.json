@@ -1,7 +1,7 @@
 {
   "name": "mnemo",
   "productName": "Mnemo",
-  "version": "1.2.1",
+  "version": "1.3.0",
   "description": "Mnemo — studio con ripetizione dilazionata, esami simulati e scadenziario",
   "main": "main.js",
   "author": {
